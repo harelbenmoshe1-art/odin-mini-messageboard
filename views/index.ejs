@@ -8,7 +8,14 @@
   <body>
     <main>
       <h1>Mini Messageboard</h1>
-      <p>Welcome to the beginning of the messageboard.</p>
+      <ul>
+        <% messages.forEach((message) => { %>
+          <li>
+            <p><strong><%= message.author %></strong></p>
+            <p><%= message.text %></p>
+          </li>
+        <% }); %>
+      </ul>
     </main>
   </body>
 </html>
