@@ -5,6 +5,7 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 app.set("view engine", "ejs");
+app.use(express.urlencoded({ extended: false }));
 app.use("/", indexRouter);
 
 app.get("/health", (req, res) => {
