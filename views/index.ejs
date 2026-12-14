@@ -15,6 +15,9 @@
             <a href="/messages/<%= message.id %>">
               <strong><%= message.author %></strong>: <%= message.text %>
             </a>
+            <time datetime="<%= message.added.toISOString() %>">
+              <%= message.added.toLocaleString() %>
+            </time>
           </li>
         <% }); %>
       </ul>

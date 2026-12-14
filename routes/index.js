@@ -2,8 +2,18 @@ const express = require("express");
 
 const router = express.Router();
 const messages = [
-  { id: "1", author: "Alex", text: "Welcome to the messageboard!" },
-  { id: "2", author: "Sam", text: "This is my first message." },
+  {
+    id: "1",
+    author: "Alex",
+    text: "Welcome to the messageboard!",
+    added: new Date(),
+  },
+  {
+    id: "2",
+    author: "Sam",
+    text: "This is my first message.",
+    added: new Date(),
+  },
 ];
 let nextMessageId = 3;
 
@@ -36,7 +46,7 @@ router.post("/new", (req, res) => {
       .render("new", { error: "Enter both your name and a message." });
   }
 
-  messages.push({ id: String(nextMessageId++), author, text });
+  messages.push({ id: String(nextMessageId++), author, text, added: new Date() });
   res.redirect("/");
 });
 
