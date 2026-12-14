@@ -12,8 +12,9 @@
       <ul>
         <% messages.forEach((message) => { %>
           <li>
-            <p><strong><%= message.author %></strong></p>
-            <p><%= message.text %></p>
+            <a href="/messages/<%= message.id %>">
+              <strong><%= message.author %></strong>: <%= message.text %>
+            </a>
           </li>
         <% }); %>
       </ul>

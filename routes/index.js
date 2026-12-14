@@ -2,12 +2,23 @@ const express = require("express");
 
 const router = express.Router();
 const messages = [
-  { author: "Alex", text: "Welcome to the messageboard!" },
-  { author: "Sam", text: "This is my first message." },
+  { id: "1", author: "Alex", text: "Welcome to the messageboard!" },
+  { id: "2", author: "Sam", text: "This is my first message." },
 ];
+let nextMessageId = 3;
 
 router.get("/", (req, res) => {
   res.render("index", { messages });
+});
+
+router.get("/messages/:messageId", (req, res) => {
+  const message = messages.find(({ id }) => id === req.params.messageId);
+
+  if (!message) {
+    return res.status(404).send("Message not found");
+  }
+
+  res.render("message", { message });
 });
 
 router.get("/new", (req, res) => {
@@ -25,7 +36,7 @@ router.post("/new", (req, res) => {
       .render("new", { error: "Enter both your name and a message." });
   }
 
-  messages.push({ author, text });
+  messages.push({ id: String(nextMessageId++), author, text });
   res.redirect("/");
 });
 
